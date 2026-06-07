@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>неатомм'с био</title>
+    <style>
+        /* Общие стили и переменные */
+        :root {
+            --bg-color: #121214;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-hover: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #a0a0ab;
+            --accent: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер и фоновый плейсхолдер */
+        .wrapper {
+            width: 100%;
+            max-width: 680px; /* Ограничиваем ширину, чтобы на десктопе карточки не разъезжались */
+            margin: 0 auto;   /* Магия центровки по горизонтали */
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Плейсхолдер под большую фотку на бг с переходом в сплошной цвет */
+        .bg-placeholder {
+            position: fixed; /* Изменили на fixed, чтобы он всегда был на заднем плане */
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh; /* Теперь градиент плавно растянут на весь экран */
+            background: linear-gradient(to bottom, #1a082e 0%, #0c0517 50%, #0c0517 100%);
+            z-index: -1;
+        }
+
+        /* Плавный переход (затемнение) от фото-плейсхолдера к сплошному цвету фона */
+        .bg-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, var(--bg-color) 100%);
+        }
+
+        /* Профиль */
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f43f5e, #e11d48);
+            border: 4px solid var(--bg-color);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .bio {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 80%;
+        }
+
+        /* Сетка (Грид) с карточками */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%; /* Занимает всю ширину контейнера .wrapper (680px) */
+        }
+
+        /* На мобильных экранах выстраиваем карточки в один столбец */
+        @media (max-width: 580px) {
+        .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Карточка-ссылка */
+        .card-link {
+            
+            text-decoration: none;
+            color: inherit;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            backdrop-filter: blur(10px);
+            
+        }
+
+        .card-link:hover {
+            transform: translateY(-4px);
+            background-color: var(--card-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Плейсхолдер для фото внутри карточки */
+        .card-img-placeholder {
+            height: 120px;
+            width: 100%;
+            position: relative;
+        }
+        /* Разные цвета для плейсхолдеров карточек, чтобы выглядело живее */
+        .card-1 { background: linear-gradient(45deg, #1e3a8a, #3b82f6); }
+        .card-2 { background: linear-gradient(45deg, #064e3b, #10b981); }
+        .card-3 { background: linear-gradient(45deg, #7c2d12, #f97316); }
+        .card-4 { background: linear-gradient(45deg, #581c87, #a855f7); }
+
+        /* Контент внутри карточки */
+        .card-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Задний фон (заменится на фото, поверх которого ляжет градиент-затемнение) -->
+        <img src="/imgs/bg2.jpg" alt="" class="bg-placeholder">
+
+        <!-- Секция профиля -->
+        <header class="profile">
+            <!-- Вместо дива можно будет вставить <img src="..." class="avatar"> -->
+            <img src="/imgs/avatar.jpg" alt="" class="avatar">
+            <h1 class="name">@neatomm</h1>
+            <p class="bio">занимаюсь веселенькими вещами в internet (основа в тг в заголовке)</p>
+        </header>
+
+        <!-- Сетка ссылок -->
+        <main class="links-grid">
+            
+            <!-- Карточка 1 -->
+            <a href="https://t.me/haramacademy" target="_blank" class="card-link">
+                <div class="card-img-placeholder card-1"></div>
+                <div class="card-content">
+                    <div class="card-title">тг канал</div>
+                    <div class="card-desc">щитпостинг раз в месяц</div>
+                </div>
+            </a>
+
+            <!-- Карточка 2 -->
+            <a href="https://steamcommunity.com/profiles/76561199017617617/" target="_blank" class="card-link">
+                <div class="card-img-placeholder card-2"></div>
+                <div class="card-content">
+                    <div class="card-title">стим акк</div>
+                    <div class="card-desc">список моего позора</div>
+                </div>
+            </a>
+
+            <!-- Карточка 3 -->
+            <a href="https://discord.com/users/598143987026624513" target="_blank" class="card-link">
+                <div class="card-img-placeholder card-3"></div>
+                <div class="card-content">
+                    <div class="card-title">дс</div>
+                    <div class="card-desc">если вдруг понадобится мой акк в дсе</div>
+                </div>
+            </a>
+
+            <!-- Карточка 4 -->
+            <a href="https://t.me/olezha_burmolda" target="_blank" class="card-link">
+                <div class="card-img-placeholder card-4"></div>
+                <div class="card-content">
+                    <div class="card-title">альт тг</div>
+                    <div class="card-desc">тоже я но не я</div>
+                </div>
+            </a>
+
+        </main>
+    </div>
+
+</body>
+</html>
